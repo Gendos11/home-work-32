@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Кінопошук LiveSearch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">OMDb LiveSearch</span>
+          <h1>Кінопошук у реальному часі</h1>
+          <p class="lead">
+            Вводьте назву, і результати з'являються одразу. Без кнопок, без
+            очікування.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card__icon">🎬</div>
+          <div>
+            <p class="hero-card__title">Точні дані</p>
+            <p class="hero-card__text">
+              Назва, рік, тип і постер — все у компактних картках.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app">
+        <section class="search-panel">
+          <label class="search-label" for="searchInput">Пошук фільмів</label>
+          <div class="search-field">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Наприклад: Inception, Dune, Barbie"
+              autocomplete="off"
+              aria-describedby="searchHint"
+            />
+            <button type="button" id="clearBtn" class="ghost-button">
+              Очистити
+            </button>
+          </div>
+          <p class="hint" id="searchHint">
+            Введіть мінімум 2 символи. Результати оновлюються автоматично.
+          </p>
+        </section>
+
+        <section class="results-panel">
+          <div class="results-header">
+            <div>
+              <h2>Результати</h2>
+              <p id="status" class="status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="resultCount" class="result-count" aria-live="polite"></div>
+          </div>
+          <div id="results" class="results-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
